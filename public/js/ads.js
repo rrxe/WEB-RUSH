@@ -5,9 +5,9 @@
 // Click-required ads follow the ODDXS/Thekiller "pulse" idea: the user must open the ad link, stay away >= 2.5 s, then return.
 import { t } from './i18n.js';
 
-export function createAds({ api, onBusy, notice }) {
+export function createAds({ api, onBusy, notice, verify }) {
   const ads = {
-    cfg: { open: '', inter: '', reward: '', openEnabled: false, everyRounds: 0, withdrawRequired: 0, convertRequired: 0, minSeconds: 5, rewardCoins: 0, rewardDaily: 0, clickEvery: 0 },
+    cfg: { open: '', inter: '', reward: '', second: '', openEnabled: false, everyRounds: 0, withdrawRequired: 0, convertRequired: 0, minSeconds: 5, rewardCoins: 0, rewardDaily: 0, clickEvery: 0 },
     busy: false
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -76,6 +76,15 @@ export function createAds({ api, onBusy, notice }) {
     finally { tr.stop(); for (const [ev, cb] of subs) { try { ctl?.removeEventListener?.(ev, cb); } catch {} } ads.busy = false; onBusy?.(false); }
   }
 
+  // Secondary ad (admin block "adsgramSecondBlock"): once a rewarded ad finished, wait 3-5 s ("verifying") and auto-show one more ad.
+  // Best effort: a missing/failed secondary ad never blocks the reward.
+  ads.second = async () => {
+    const id = ads.cfg.second; if (!id) return;
+    ads.busy = true; onBusy?.(true); verify?.(true);
+    try { await sleep(3000 + Math.random() * 2000); } finally { verify?.(false); ads.busy = false; onBusy?.(false); }
+    await runWatch(id);
+  };
+
   ads.interstitial = async kind => {
     await ads.refresh();
     if (kind === 'open' && !ads.cfg.openEnabled) return false;
@@ -92,6 +101,7 @@ export function createAds({ api, onBusy, notice }) {
     if (prep.kind === 'click' && notice && !(await notice('required'))) return { ok: false, message: '' };
     const r = prep.kind === 'click' ? await runClick(prep.blockId) : await runWatch(prep.blockId);
     if (!r.done) { if (prep.kind === 'click' && r.error === 'no_click' && notice) { notice('fail'); return { ok: false, message: '' }; } return { ok: false, message: msgFor(r.error) }; }
+    try { await ads.second(); } catch {}
     try { return { ok: true, ...(await api('/api/ads/confirm', { method: 'POST', body: { sessionId: prep.sessionId, awayMs: r.awayMs || 0 } })) }; } catch (e) { return { ok: false, error: e }; }
   };
   return ads;

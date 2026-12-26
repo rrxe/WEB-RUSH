@@ -1,6 +1,6 @@
 {
   "name": "web-rush",
-  "version": "3.16.8",
+  "version": "3.17.0",
   "private": true,
   "description": "Telegram Mini App endless web-swing runner with Gram wallet rewards",
   "type": "module",

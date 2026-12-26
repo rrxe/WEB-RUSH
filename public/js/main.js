@@ -32,7 +32,7 @@ function adNotice(kind) {
     $('adnGo').onclick = () => done(true); $('adnX').onclick = () => done(false);
   });
 }
-const ads = createAds({ notice: adNotice, api, onBusy: b => { adBusy = b; if (b) { snd.ctx?.suspend?.(); } else { snd.ctx?.resume?.(); last = performance.now(); } } });
+const ads = createAds({ notice: adNotice, verify: v => { const e = $('adv'); if (e) e.classList.toggle('hidden', !v); }, api, onBusy: b => { adBusy = b; if (b) { snd.ctx?.suspend?.(); } else { snd.ctx?.resume?.(); last = performance.now(); } } });
 let toastT; const toast = m => { if (!m) return; const e = $('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 2800); };
 
 // ---------------------------------------------------------------- state

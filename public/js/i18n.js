@@ -8,6 +8,7 @@ export const LANGS = [
 const D = {
   nav_rank: ['الترتيب', 'Ranks', 'Рейтинг', 'Sıralama'], nav_wallet: ['المحفظة', 'Wallet', 'Кошелёк', 'Cüzdan'], nav_tasks: ['المهام', 'Tasks', 'Задания', 'Görevler'], nav_refs: ['الإحالات', 'Friends', 'Друзья', 'Arkadaşlar'], nav_suits: ['الأزياء', 'Suits', 'Костюмы', 'Kostümler'],
   home_best_dist: ['أفضل مسافة', 'Best distance', 'Лучшая дистанция', 'En iyi mesafe'], home_best_score: ['أعلى نقاط', 'Top score', 'Рекорд очков', 'En yüksek puan'], home_balance: ['الرصيد', 'Balance', 'Баланс', 'Bakiye'],
+  ad_verify: ['جاري تأكيد الإعلان…', 'Verifying ad…', 'Проверка рекламы…', 'Reklam doğrulanıyor…'],
   ad_wait: ['جاري تحميل الإعلان…', 'Loading ad…', 'Загрузка рекламы…', 'Reklam yükleniyor…'],
   pg_title: ['مهمة برعاية', 'Sponsored task', 'Спонсорское задание', 'Sponsorlu görev'], pg_body: ['اضغط على المهمة أدناه ثم تابع اللعب', 'Tap the task below, then continue to the game', 'Нажмите на задание ниже и продолжайте игру', 'Aşağıdaki göreve dokun, sonra oyuna devam et'],
   pg_go: ['متابعة', 'Continue', 'Продолжить', 'Devam'], pg_cancel: ['رجوع', 'Back', 'Назад', 'Geri'],

@@ -19,7 +19,7 @@ const ENV_DEFAULTS = {
   maxRunMinutes: Math.max(1, Number(process.env.MAX_RUN_MINUTES || 20)),
   challengeReward: 50, maintenance: false, maintenanceText: '', announcement: '',
   // --- AdsGram (block IDs are set from the admin panel; empty = ads disabled)
-  adsgramOpenBlock: process.env.ADSGRAM_OPEN_BLOCK || '', adsgramInterBlock: process.env.ADSGRAM_INTER_BLOCK || '', adsgramRewardBlock: process.env.ADSGRAM_REWARD_BLOCK || '',
+  adsgramOpenBlock: process.env.ADSGRAM_OPEN_BLOCK || '', adsgramInterBlock: process.env.ADSGRAM_INTER_BLOCK || '', adsgramRewardBlock: process.env.ADSGRAM_REWARD_BLOCK || '', adsgramSecondBlock: process.env.ADSGRAM_SECOND_BLOCK || '',
   adsOpenEnabled: true, adsEveryRounds: 2, adsWithdrawRequired: 10, adsConvertRequired: 1, adsMinSeconds: 5, minWithdrawGram: 0.5, maxWithdrawGram: 0, withdrawCooldownHours: 6, minConvertCoins: 1000,
   referralReward: 500, referralInviteeBonus: 0, referralMinDistance: 150, referralAds: 5,
   adsgramTaskBlock: process.env.ADSGRAM_TASK_BLOCK || '', adTaskReward: 150, adTaskDaily: 10, adsRewardCoins: 100, adsRewardDaily: 20, adsClickEvery: 1, levelRewardBase: 100,
@@ -34,7 +34,7 @@ const LEVEL_MAX = 50, levelNeed = L => (L <= 1 ? 0 : Math.round(400 * Math.pow(L
 const levelFor = td => { let L = 1; while (L < LEVEL_MAX && td >= levelNeed(L + 1)) L++; return L; };
 const normBlock = v => { v = String(v ?? '').trim(); if (!v) return ''; if (/^\d{1,12}$/.test(v)) return 'int-' + v; return /^(int|task)-\d{1,12}$/.test(v) ? v : null; };
 const ADMIN_SECRET = process.env.ADMIN_SECRET || '';
-const VERSION = '3.16.8';
+const VERSION = '3.17.0';
 const BOT_APP_NAME = (process.env.BOT_APP_NAME || '').replace(/^\//, ''); // optional Mini App short name for direct links
 const ALLOW_DEV_AUTH = process.env.ALLOW_DEV_AUTH === 'true' && process.env.NODE_ENV !== 'production';
 
@@ -61,7 +61,7 @@ async function getSettings(force = false) {
 const SETTING_RULES = {
   coinsPerGram: ['n', 1, 1e9], minWithdrawCoins: ['n', 1, 1e12], dailyBonusCoins: ['n', 0, 1e6], maxCoinsPerMinute: ['n', 1, 1000],
   maxRunMinutes: ['n', 1, 120], challengeReward: ['n', 0, 1e6], maintenance: ['b'], maintenanceText: ['s', 300], announcement: ['s', 300],
-  adsgramOpenBlock: ['blk'], adsgramInterBlock: ['blk'], adsgramRewardBlock: ['blk'], adsgramTaskBlock: ['blk'], adTaskReward: ['n', 0, 1e9], adTaskDaily: ['n', 0, 500], adsOpenEnabled: ['b'],
+  adsgramOpenBlock: ['blk'], adsgramInterBlock: ['blk'], adsgramRewardBlock: ['blk'], adsgramSecondBlock: ['blk'], adsgramTaskBlock: ['blk'], adTaskReward: ['n', 0, 1e9], adTaskDaily: ['n', 0, 500], adsOpenEnabled: ['b'],
   adsEveryRounds: ['n', 0, 50], adsWithdrawRequired: ['n', 0, 100], adsConvertRequired: ['n', 0, 1], adsMinSeconds: ['n', 1, 60],
   minWithdrawGram: ['f', 0, 1e6], maxWithdrawGram: ['f', 0, 1e9], withdrawCooldownHours: ['f', 0, 720], minConvertCoins: ['n', 1, 1e12],
   referralReward: ['n', 0, 1e9], referralInviteeBonus: ['n', 0, 1e9], referralMinDistance: ['n', 0, 100000], referralAds: ['n', 1, 100],
@@ -194,7 +194,7 @@ app.get('/tonconnect-manifest.json', (_req, res) => {
   const origin = WEBAPP_URL || `${_req.protocol}://${_req.get('host')}`;
   res.json({ url: origin, name: 'WEB RUSH', iconUrl: `${origin}/icon.svg` });
 });
-const adsPublic = s => ({ open: s.adsgramOpenBlock || '', inter: s.adsgramInterBlock || '', reward: s.adsgramRewardBlock || '', openEnabled: !!s.adsOpenEnabled && !!s.adsgramOpenBlock,
+const adsPublic = s => ({ open: s.adsgramOpenBlock || '', inter: s.adsgramInterBlock || '', reward: s.adsgramRewardBlock || '', second: s.adsgramSecondBlock || '', openEnabled: !!s.adsOpenEnabled && !!s.adsgramOpenBlock,
   everyRounds: s.adsgramInterBlock ? Number(s.adsEveryRounds) : 0, withdrawRequired: s.adsgramRewardBlock ? Number(s.adsWithdrawRequired) : 0,
   convertRequired: s.adsgramRewardBlock ? Number(s.adsConvertRequired) : 0, minSeconds: Number(s.adsMinSeconds),
   task: s.adsgramTaskBlock || '', taskReward: Number(s.adTaskReward), rewardCoins: s.adsgramRewardBlock ? Number(s.adsRewardCoins) : 0, attemptAds: Number(s.attemptAds), rewardDaily: Number(s.adsRewardDaily), clickEvery: Number(s.adsClickEvery) });

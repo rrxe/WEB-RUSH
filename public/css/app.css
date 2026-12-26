@@ -342,3 +342,9 @@ body.kb .sheet{padding-bottom:40vh!important}
 .sheet{overscroll-behavior:contain}
 .suit.lock .sw-cv{filter:grayscale(.5) brightness(1.7)!important;opacity:.8!important}
 .suit.lock{opacity:.9}
+
+/* v3.17: "verifying ad" overlay shown for 3-5 s before the secondary ad */
+.adv{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(5,6,7,.82)}
+.adv-card{display:flex;align-items:center;gap:12px;background:#131516;border:1px solid #2a2d30;border-radius:12px;padding:14px 20px;color:#eceff1}
+.adv-sp{width:18px;height:18px;border-radius:50%;border:2px solid #31363a;border-top-color:#669BBC;animation:advs .8s linear infinite}
+@keyframes advs{to{transform:rotate(360deg)}}
